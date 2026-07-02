@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>The Simplified OS — True North Strategies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,300&family=Montserrat:wght@500;700&family=Inter:wght@400;500&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest:  #1B4332;
+    --forest2: #2F5A48;
+    --ivory:   #FAF7F2;
+    --gold:    #C9A55A;
+    --sand:    #E8D5C0;
+    --sage:    #8B9E7A;
+    --aqua:    #5BB8C4;
+    --taupe:   #A89080;
+    --sienna:  #B86A3D;
+    --plum:    #7A5C7E;
+    --shadow:  0 4px 14px rgba(27, 67, 50, 0.08);
+    --shadow-strong: 0 10px 32px rgba(27, 67, 50, 0.18);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--ivory);
+    color: var(--forest);
+    font-family: 'Inter', sans-serif;
+    padding: 56px 36px 64px;
+    min-width: 1500px;
+  }
+
+  /* Hero */
+  .hero { text-align: center; margin-bottom: 36px; }
+  .hero .eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 56px;
+    letter-spacing: -1px;
+    color: var(--forest);
+    line-height: 1;
+  }
+  .hero .tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--taupe);
+    margin-top: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Bun bands (Leadership top, Operations bottom) */
+  .bun {
+    border-radius: 16px;
+    padding: 20px 24px 22px;
+    box-shadow: var(--shadow-strong);
+    margin: 0 0 26px;
+  }
+  .bun.top    { background: linear-gradient(135deg, var(--forest) 0%, var(--forest2) 100%); }
+  .bun.bottom { background: linear-gradient(135deg, var(--forest2) 0%, var(--forest) 100%); margin: 26px 0 0; }
+  .bun .bun-label { text-align: center; margin-bottom: 14px; }
+  .bun .bun-label .kicker {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .bun .bun-label .name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--ivory);
+    letter-spacing: 0.5px;
+  }
+  .bun .bun-label .sub {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--sand);
+    margin-top: 3px;
+  }
+  .bun-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  /* Middle band framing */
+  .middle-label { text-align: center; margin: 4px 0 16px; }
+  .middle-label .kicker {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .middle-label .name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--forest);
+    letter-spacing: 0.5px;
+  }
+  .middle-label .sub {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--taupe);
+    margin-top: 3px;
+  }
+
+  /* 6 middle departments grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+  .col { display: flex; flex-direction: column; gap: 9px; }
+  .col-header {
+    border-radius: 10px;
+    padding: 13px 8px;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: white;
+    box-shadow: var(--shadow);
+    margin-bottom: 4px;
+  }
+  .col-header.marketing   { background: var(--aqua); }
+  .col-header.sales       { background: var(--sienna); }
+  .col-header.finance     { background: var(--taupe); }
+  .col-header.people      { background: var(--plum); }
+  .col-header.cs          { background: var(--gold); }
+  .col-header.fulfillment { background: var(--sage); }
+
+  .card {
+    background: white;
+    border-radius: 10px;
+    padding: 9px 11px;
+    border-left: 3px solid var(--forest);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+  }
+  .card .emoji { font-size: 17px; flex-shrink: 0; }
+  .card .body { display: flex; flex-direction: column; }
+  .card .name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.4px;
+    color: var(--forest);
+    line-height: 1.2;
+  }
+  .card .desc {
+    font-family: 'Inter', sans-serif;
+    font-style: italic;
+    font-size: 9.5px;
+    color: var(--taupe);
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+
+  .col.marketing   .card { border-left-color: var(--aqua); }
+  .col.sales       .card { border-left-color: var(--sienna); }
+  .col.finance     .card { border-left-color: var(--taupe); }
+  .col.people      .card { border-left-color: var(--plum); }
+  .col.cs          .card { border-left-color: var(--gold); }
+  .col.fulfillment .card { border-left-color: var(--sage); }
+
+  /* Bun cards sit on dark background */
+  .bun .card { border-left-color: var(--gold); }
+
+  /* AI Foundations substrate */
+  .foundations {
+    margin-top: 26px;
+    background: var(--sand);
+    border: 2px dashed var(--forest);
+    border-radius: 16px;
+    padding: 22px 26px;
+    box-shadow: var(--shadow);
+  }
+  .foundations .label {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .foundations .label .icon {
+    font-size: 22px;
+    display: inline-block;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .foundations .label .name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--forest);
+    vertical-align: middle;
+    letter-spacing: 0.5px;
+  }
+  .foundations .label .sub {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--forest);
+    opacity: 0.65;
+    margin-top: 4px;
+  }
+  .foundations-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+  }
+  .f-card {
+    background: white;
+    border-radius: 8px;
+    padding: 9px 11px;
+    border-left: 3px solid var(--forest);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+  }
+  .f-card .emoji { font-size: 16px; }
+  .f-card .name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 10.5px;
+    letter-spacing: 0.3px;
+    color: var(--forest);
+    line-height: 1.2;
+  }
+  .f-card .desc {
+    font-family: 'Inter', sans-serif;
+    font-style: italic;
+    font-size: 9px;
+    color: var(--taupe);
+    margin-top: 2px;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 50px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 24px;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .footer .small {
+    font-family: 'Montserrat', sans-serif;
+    font-style: normal;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--taupe);
+    margin-top: 8px;
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">True North Strategies · Scale With AI</div>
+  <h1>The Simplified OS</h1>
+  <div class="tagline">Leadership and vision on top. Operations and frameworks on the bottom. Your AI Crew handles the middle.</div>
+</div>
+
+<!-- TOP BUN: LEADERSHIP -->
+<div class="bun top">
+  <div class="bun-label">
+    <span class="kicker">The Top Bun</span>
+    <span class="name">Leadership &amp; Vision</span>
+    <span class="sub">where you think, decide, and steer</span>
+  </div>
+  <div class="bun-grid">
+    <div class="card"><span class="emoji">🌅</span><div class="body"><div class="name">Daily CEO Brief</div><div class="desc">one page: numbers, flags, wins, waiting on you</div></div></div>
+    <div class="card"><span class="emoji">📋</span><div class="body"><div class="name">Weekly Scorecard</div><div class="desc">every department's numbers in one view</div></div></div>
+    <div class="card"><span class="emoji">🎯</span><div class="body"><div class="name">Quarterly Goals Tracker</div><div class="desc">progress vs. plan, drift flagged early</div></div></div>
+    <div class="card"><span class="emoji">📝</span><div class="body"><div class="name">Decision Log</div><div class="desc">what you decided, why, and what happened</div></div></div>
+    <div class="card"><span class="emoji">🗣️</span><div class="body"><div class="name">Meeting Recap Agent</div><div class="desc">notes → decisions → assigned action items</div></div></div>
+    <div class="card"><span class="emoji">🔭</span><div class="body"><div class="name">Market Watch Digest</div><div class="desc">industry + competitor moves, weekly</div></div></div>
+    <div class="card"><span class="emoji">🧭</span><div class="body"><div class="name">Vision Alignment Check</div><div class="desc">does this project match the mission?</div></div></div>
+    <div class="card"><span class="emoji">📄</span><div class="body"><div class="name">Board Report Drafter</div><div class="desc">investor + advisor updates, drafted for you</div></div></div>
+  </div>
+</div>
+
+<!-- MIDDLE: THE AI CREW -->
+<div class="middle-label">
+  <span class="kicker">The Middle</span>
+  <span class="name">The AI Crew</span>
+  <span class="sub">the implementation layer, department by department</span>
+</div>
+
+<div class="grid">
+
+  <!-- MARKETING -->
+  <div class="col marketing">
+    <div class="col-header marketing">Marketing</div>
+    <div class="card"><span class="emoji">✍️</span><div class="body"><div class="name">Content Writer</div><div class="desc">blog + newsletter drafts in your voice</div></div></div>
+    <div class="card"><span class="emoji">📱</span><div class="body"><div class="name">Social Scheduler</div><div class="desc">posts drafted, queued, published</div></div></div>
+    <div class="card"><span class="emoji">♻️</span><div class="body"><div class="name">Content Repurposer</div><div class="desc">one video → posts, emails, shorts</div></div></div>
+    <div class="card"><span class="emoji">📧</span><div class="body"><div class="name">Email Campaign Drafter</div><div class="desc">sequences + broadcasts, ready to review</div></div></div>
+    <div class="card"><span class="emoji">🔍</span><div class="body"><div class="name">SEO Researcher</div><div class="desc">keywords + topics your buyers search</div></div></div>
+    <div class="card"><span class="emoji">📊</span><div class="body"><div class="name">Ad Performance Analyst</div><div class="desc">what's working, what to kill, weekly</div></div></div>
+    <div class="card"><span class="emoji">🎨</span><div class="body"><div class="name">Brand Voice Editor</div><div class="desc">every draft checked against your voice guide</div></div></div>
+    <div class="card"><span class="emoji">📈</span><div class="body"><div class="name">Marketing Reporter</div><div class="desc">channel numbers rolled into one report</div></div></div>
+  </div>
+
+  <!-- SALES -->
+  <div class="col sales">
+    <div class="col-header sales">Sales</div>
+    <div class="card"><span class="emoji">🔎</span><div class="body"><div class="name">Lead Qualifier</div><div class="desc">researches + scores every new lead</div></div></div>
+    <div class="card"><span class="emoji">📝</span><div class="body"><div class="name">Proposal Generator</div><div class="desc">custom proposals from your templates</div></div></div>
+    <div class="card"><span class="emoji">🔁</span><div class="body"><div class="name">Follow-Up Sequencer</div><div class="desc">no lead goes quiet without a touch</div></div></div>
+    <div class="card"><span class="emoji">📞</span><div class="body"><div class="name">Call Recap Agent</div><div class="desc">sales calls → notes, next steps, CRM update</div></div></div>
+    <div class="card"><span class="emoji">🧹</span><div class="body"><div class="name">CRM Hygiene Agent</div><div class="desc">stale deals flagged, records kept clean</div></div></div>
+    <div class="card"><span class="emoji">📅</span><div class="body"><div class="name">Pipeline Forecaster</div><div class="desc">what's likely to close this month</div></div></div>
+    <div class="card"><span class="emoji">💬</span><div class="body"><div class="name">Objection Responder</div><div class="desc">FAQ + objection answers, drafted for review</div></div></div>
+    <div class="card"><span class="emoji">🤝</span><div class="body"><div class="name">Referral Requester</div><div class="desc">asks happy clients at the right moment</div></div></div>
+  </div>
+
+  <!-- FINANCE -->
+  <div class="col finance">
+    <div class="col-header finance">Finance</div>
+    <div class="card"><span class="emoji">💸</span><div class="body"><div class="name">Monthly P&amp;L Narrator</div><div class="desc">your numbers explained in plain English</div></div></div>
+    <div class="card"><span class="emoji">🧾</span><div class="body"><div class="name">Invoice Chaser</div><div class="desc">polite, persistent AR follow-up</div></div></div>
+    <div class="card"><span class="emoji">🏷️</span><div class="body"><div class="name">Expense Categorizer</div><div class="desc">transactions sorted, books kept current</div></div></div>
+    <div class="card"><span class="emoji">🌊</span><div class="body"><div class="name">Cash-Flow Forecaster</div><div class="desc">sees the dip six weeks before it hits</div></div></div>
+    <div class="card"><span class="emoji">🔍</span><div class="body"><div class="name">Subscription Auditor</div><div class="desc">finds the tools you pay for but don't use</div></div></div>
+    <div class="card"><span class="emoji">⚖️</span><div class="body"><div class="name">Budget vs. Actual Alerts</div><div class="desc">flags overspend the week it starts</div></div></div>
+    <div class="card"><span class="emoji">📂</span><div class="body"><div class="name">Tax Prep Organizer</div><div class="desc">documents gathered all year, not in April</div></div></div>
+    <div class="card"><span class="emoji">💰</span><div class="body"><div class="name">Profit Snapshot</div><div class="desc">margin by offer, so you know what to sell</div></div></div>
+  </div>
+
+  <!-- PEOPLE -->
+  <div class="col people">
+    <div class="col-header people">People</div>
+    <div class="card"><span class="emoji">📣</span><div class="body"><div class="name">Job Post Writer</div><div class="desc">role descriptions that attract the right fit</div></div></div>
+    <div class="card"><span class="emoji">📑</span><div class="body"><div class="name">Resume Screener</div><div class="desc">applicants scored against your criteria</div></div></div>
+    <div class="card"><span class="emoji">🧭</span><div class="body"><div class="name">Onboarding Guide</div><div class="desc">new hires walked through week one</div></div></div>
+    <div class="card"><span class="emoji">✅</span><div class="body"><div class="name">Accountability Follow-Ups</div><div class="desc">commitments tracked, nudges sent, not by you</div></div></div>
+    <div class="card"><span class="emoji">💚</span><div class="body"><div class="name">Team Pulse Check</div><div class="desc">morale signals surfaced before they're problems</div></div></div>
+    <div class="card"><span class="emoji">🗓️</span><div class="body"><div class="name">1:1 Prep Agent</div><div class="desc">talking points ready before every check-in</div></div></div>
+    <div class="card"><span class="emoji">📖</span><div class="body"><div class="name">Training Builder</div><div class="desc">turns how-you-do-it into teachable SOPs</div></div></div>
+    <div class="card"><span class="emoji">🎉</span><div class="body"><div class="name">Recognition Agent</div><div class="desc">wins and work anniversaries never missed</div></div></div>
+  </div>
+
+  <!-- CLIENT SUCCESS -->
+  <div class="col cs">
+    <div class="col-header cs">Client Success</div>
+    <div class="card"><span class="emoji">🛎️</span><div class="body"><div class="name">Client Concierge</div><div class="desc">answers questions, routes requests, 24/7</div></div></div>
+    <div class="card"><span class="emoji">👋</span><div class="body"><div class="name">Welcome Agent</div><div class="desc">new clients onboarded the same way, every time</div></div></div>
+    <div class="card"><span class="emoji">📥</span><div class="body"><div class="name">Inbox Triage</div><div class="desc">support email sorted, drafted, escalated</div></div></div>
+    <div class="card"><span class="emoji">📚</span><div class="body"><div class="name">Help-Doc Responder</div><div class="desc">answers pulled from your knowledge base</div></div></div>
+    <div class="card"><span class="emoji">❤️‍🩹</span><div class="body"><div class="name">Health Score Monitor</div><div class="desc">quiet clients flagged before they leave</div></div></div>
+    <div class="card"><span class="emoji">🔔</span><div class="body"><div class="name">Renewal Reminder</div><div class="desc">renewals surfaced 60 days out, with context</div></div></div>
+    <div class="card"><span class="emoji">⭐</span><div class="body"><div class="name">Testimonial Collector</div><div class="desc">asks for the review at the happiest moment</div></div></div>
+    <div class="card"><span class="emoji">📬</span><div class="body"><div class="name">Check-In Writer</div><div class="desc">personal touchpoints drafted for your review</div></div></div>
+  </div>
+
+  <!-- FULFILLMENT -->
+  <div class="col fulfillment">
+    <div class="col-header fulfillment">Fulfillment</div>
+    <div class="card"><span class="emoji">🚀</span><div class="body"><div class="name">Kickoff Packet Builder</div><div class="desc">every project starts with the same clean setup</div></div></div>
+    <div class="card"><span class="emoji">📆</span><div class="body"><div class="name">Milestone Tracker</div><div class="desc">deadlines watched, slippage flagged early</div></div></div>
+    <div class="card"><span class="emoji">🧪</span><div class="body"><div class="name">Deliverable QA Check</div><div class="desc">work checked against the checklist before it ships</div></div></div>
+    <div class="card"><span class="emoji">📤</span><div class="body"><div class="name">Status Update Drafter</div><div class="desc">client updates written before they ask</div></div></div>
+    <div class="card"><span class="emoji">⚙️</span><div class="body"><div class="name">Capacity Planner</div><div class="desc">who's overloaded, who has room, this week</div></div></div>
+    <div class="card"><span class="emoji">📦</span><div class="body"><div class="name">Work Order Builder</div><div class="desc">requests turned into clear, scoped tasks</div></div></div>
+    <div class="card"><span class="emoji">🔄</span><div class="body"><div class="name">Handoff Summarizer</div><div class="desc">context travels with the work, not in someone's head</div></div></div>
+    <div class="card"><span class="emoji">🗳️</span><div class="body"><div class="name">Feedback Collector</div><div class="desc">post-delivery surveys sent, themes reported</div></div></div>
+  </div>
+
+</div>
+
+<!-- BOTTOM BUN: OPERATIONS -->
+<div class="bun bottom">
+  <div class="bun-label">
+    <span class="kicker">The Bottom Bun</span>
+    <span class="name">Operations &amp; Frameworks</span>
+    <span class="sub">the structure that holds it all together</span>
+  </div>
+  <div class="bun-grid">
+    <div class="card"><span class="emoji">📖</span><div class="body"><div class="name">SOP Librarian</div><div class="desc">every process documented, findable, current</div></div></div>
+    <div class="card"><span class="emoji">🎥</span><div class="body"><div class="name">Process Documenter</div><div class="desc">watch it done once → written SOP</div></div></div>
+    <div class="card"><span class="emoji">🔗</span><div class="body"><div class="name">Systems Connector</div><div class="desc">data moves between tools without copy-paste</div></div></div>
+    <div class="card"><span class="emoji">🚦</span><div class="body"><div class="name">Workflow Monitor</div><div class="desc">watches the automations and flags breaks</div></div></div>
+    <div class="card"><span class="emoji">📊</span><div class="body"><div class="name">Weekly Ops Report</div><div class="desc">what ran, what broke, what needs a decision</div></div></div>
+    <div class="card"><span class="emoji">🛠️</span><div class="body"><div class="name">Tool Stack Auditor</div><div class="desc">overlap and waste in your software, quarterly</div></div></div>
+    <div class="card"><span class="emoji">🗄️</span><div class="body"><div class="name">Data Hygiene Agent</div><div class="desc">duplicates merged, records standardized</div></div></div>
+    <div class="card"><span class="emoji">🚨</span><div class="body"><div class="name">Anomaly Alerts</div><div class="desc">when a number looks wrong, you hear about it first</div></div></div>
+  </div>
+</div>
+
+<!-- AI FOUNDATIONS substrate -->
+<div class="foundations">
+  <div class="label">
+    <span class="icon">🌿</span><span class="name">AI Foundations</span>
+    <span class="sub">always on · the substrate every crew member runs on</span>
+  </div>
+  <div class="foundations-grid">
+    <div class="f-card"><span class="emoji">🧠</span><div class="body"><div class="name">Company Knowledge Base</div><div class="desc">what your business knows, in one place</div></div></div>
+    <div class="f-card"><span class="emoji">🎨</span><div class="body"><div class="name">Brand Voice Guide</div><div class="desc">how you sound, so every agent sounds like you</div></div></div>
+    <div class="f-card"><span class="emoji">📜</span><div class="body"><div class="name">Prompt Library</div><div class="desc">proven instructions, reused not rewritten</div></div></div>
+    <div class="f-card"><span class="emoji">🗂️</span><div class="body"><div class="name">Crew Memory</div><div class="desc">each agent remembers its own work</div></div></div>
+    <div class="f-card"><span class="emoji">🔐</span><div class="body"><div class="name">Permissions &amp; Guardrails</div><div class="desc">what agents can do alone vs. draft for review</div></div></div>
+    <div class="f-card"><span class="emoji">🔌</span><div class="body"><div class="name">Tool Connections</div><div class="desc">CRM, books, calendar, inbox, wired in once</div></div></div>
+  </div>
+</div>
+
+<div class="footer">
+  Strategy First. AI Second. Every Time.
+  <span class="small">The Simplified OS · True North Strategies · scalewithAInow.com</span>
+</div>
+
+</body>
+</html>
